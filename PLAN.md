@@ -15,7 +15,7 @@ Sitio personal y portafolio profesional para presentar el perfil de **Pablo Sán
 
 La prioridad declarada es la **calidad estética**: el sitio debe verse intencional, con personalidad y a la altura de un portafolio profesional, no como una plantilla genérica. La dirección elegida es **brutalista / tipográfica**: tipografía de gran escala, grilla visible, bordes duros, alto contraste, composición asimétrica y movimiento medido.
 
-El trabajo se organiza en **etapas con aprobación obligatoria**. Ninguna etapa avanza sin un "aprobado" explícito. Cada etapa aprobada genera **un commit en `dev`**, y el push lo hace el usuario manualmente.
+El trabajo se organiza en **etapas con aprobación obligatoria**. Ninguna etapa avanza sin un "aprobado" explícito. Al cerrar cada etapa se entrega un **mensaje de commit sugerido**; el usuario ejecuta `git add`, `git commit` y `git push` manualmente.
 
 ---
 
@@ -119,12 +119,13 @@ El usuario enviará la combinación de colores antes de la Etapa 2. Mientras tan
 
 ## 6. Reglas de trabajo
 
-### 6.1 Rama y push
+### 6.1 Rama, commits y push
 
 - Todo el trabajo se hace en **`dev`**.
-- **Nunca** se commitea en `main`, ni se hace merge automático.
-- **Nunca** se ejecuta `git push`; el usuario lo hace manualmente.
-- No se usan `--force`, rebases destructivos ni tags sin pedido explícito.
+- **Nunca** se modifica `main` ni se hace merge automático.
+- **El agente no ejecuta `git add`, `git commit` ni `git push`.** Al cerrar cada etapa entrega el mensaje de commit y el usuario lo registra manualmente.
+- El agente tampoco crea ramas, tags ni reescribe historial.
+- No se usan `--force` ni rebases destructivos sin pedido explícito.
 
 ### 6.2 Aprobación por etapa
 
@@ -134,21 +135,22 @@ Al terminar una etapa se entrega:
 2. Checklist de la etapa con ítems tildados.
 3. Cómo probarlo (`npm run dev`, rutas, viewports).
 4. Riesgos, deudas o decisiones pendientes.
-5. Commit propuesto (mensaje y alcance).
+5. Mensaje de commit sugerido (título, cuerpo y archivos que debería incluir).
 
 El trabajo **se detiene** hasta recibir una de estas respuestas:
 
-- `aprobado` → se crea el commit y se pasa a la etapa siguiente.
-- `cambios: ...` → se itera dentro de la misma etapa, sin commit ni avance.
+- `aprobado` → se entrega el mensaje de commit definitivo y se pasa a la etapa siguiente. El usuario lo registra cuando quiera.
+- `cambios: ...` → se itera dentro de la misma etapa, sin mensaje de commit ni avance.
 
 Sin respuesta no se avanza. La aprobación es explícita, no implícita.
 
-### 6.3 Commits
+### 6.3 Commits (manuales)
 
-- **Un commit por etapa aprobada**, en `dev`.
+- **Un commit por etapa aprobada**, en `dev`, ejecutado por el usuario.
 - Formato: **Conventional Commits en español**.
 - El cuerpo del commit resume el checklist de la etapa.
-- El commit se crea **después de la aprobación**, no antes.
+- El agente **solo propone el mensaje**; no ejecuta `git add` ni `git commit`.
+- Al final de cada etapa se entrega el mensaje listo para copiar, con título y cuerpo.
 - Ejemplos:
 
 ```txt
@@ -217,7 +219,7 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 
 **Criterio de aceptación:** el usuario responde `aprobado` al contenido del plan.
 
-**Commit:** `docs: agregar plan de trabajo por etapas`
+**Mensaje de commit sugerido:** `docs: agregar plan de trabajo por etapas`
 
 ---
 
@@ -233,11 +235,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Preservar el `index.html` de "sitio en construcción" para GitHub Pages.
 - [ ] Crear `README.md` con scripts, ramas, deploy y convenciones.
 - [ ] Verificar `npm run dev`, `npm run lint`, `npm run build` y `tsc --noEmit`.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** el proyecto levanta en local, compila sin errores y el contenido editable está centralizado.
 
-**Commit:** `chore: inicializar Next.js con TypeScript y estructura base`
+**Mensaje de commit sugerido:** `chore: inicializar Next.js con TypeScript y estructura base`
 
 ---
 
@@ -256,11 +258,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Página interna `/design-system` con todos los tokens y estados (noindex).
 - [ ] Primitivas de animación con Motion y fallback `prefers-reduced-motion`.
 - [ ] Revisión de contraste AA y foco visible.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** la página `/design-system` se ve coherente, no parece una plantilla y todos los componentes tienen estados hover/focus/disabled documentados.
 
-**Commit:** `feat(design): crear sistema de diseño brutalista`
+**Mensaje de commit sugerido:** `feat(design): crear sistema de diseño brutalista`
 
 ---
 
@@ -275,11 +277,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Página `not-found` con estética del sitio.
 - [ ] Comportamiento de scroll y anclas entre secciones.
 - [ ] Prueba responsive 320 / 768 / 1024 / 1440.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** se puede navegar todo el sitio con teclado y el menú mobile funciona sin trampas de foco.
 
-**Commit:** `feat(layout): implementar navegación y shell global`
+**Mensaje de commit sugerido:** `feat(layout): implementar navegación y shell global`
 
 ---
 
@@ -295,11 +297,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Retrato placeholder (monograma/ASCII/duotono) preparado para foto real.
 - [ ] Indicador de scroll y animación de entrada escalonada.
 - [ ] Metadata y OG básicos.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** el hero se ve contundente en mobile y desktop, sin texto que se corte ni animaciones molestas.
 
-**Commit:** `feat(hero): construir portada tipográfica`
+**Mensaje de commit sugerido:** `feat(hero): construir portada tipográfica`
 
 ---
 
@@ -313,11 +315,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Stack agrupado: Frontend, Backend, Bases de datos, Docencia, Ciberseguridad, Herramientas.
 - [ ] Chips/tags con hover y accesibilidad.
 - [ ] Enlaces a GitHub/LinkedIn/CV desde esta sección.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** la sección no repite el hero y el stack se lee rápido sin parecer una nube de logos.
 
-**Commit:** `feat(about): agregar biografía, trayectoria y stack`
+**Mensaje de commit sugerido:** `feat(about): agregar biografía, trayectoria y stack`
 
 ---
 
@@ -332,11 +334,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Página de detalle `/proyectos/[slug]` con `generateStaticParams`.
 - [ ] Imágenes placeholder generadas (SVG/duotono), sin stock externo.
 - [ ] Estados vacío, hover y focus.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** se puede recorrer la grilla, filtrar y abrir un proyecto; las tarjetas mantienen la jerarquía visual.
 
-**Commit:** `feat(projects): crear grilla y páginas de proyecto`
+**Mensaje de commit sugerido:** `feat(projects): crear grilla y páginas de proyecto`
 
 ---
 
@@ -350,11 +352,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Materiales o recursos destacados (opcional).
 - [ ] Timeline o cards coherentes con el sistema de diseño.
 - [ ] CTA a contacto para consultas docentes.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** la sección se diferencia de "Sobre mí" y explica qué enseñás y cómo.
 
-**Commit:** `feat(teaching): documentar materias y enfoque docente`
+**Mensaje de commit sugerido:** `feat(teaching): documentar materias y enfoque docente`
 
 ---
 
@@ -368,11 +370,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Badges o certificaciones (placeholder).
 - [ ] Nota de ética y responsabilidad.
 - [ ] Tratamiento visual diferenciado (bloque de acento).
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** la sección aporta valor real al perfil y no parece un listado de buzzwords.
 
-**Commit:** `feat(security): agregar sección de ciberseguridad`
+**Mensaje de commit sugerido:** `feat(security): agregar sección de ciberseguridad`
 
 ---
 
@@ -389,11 +391,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Mensajes de error accesibles y asociados a campos.
 - [ ] Descarga de CV desde `public/cv/` con nombre, peso y fecha.
 - [ ] Prueba real de envío y recepción.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** el formulario envía y muestra confirmación; el CV descarga correctamente; todo funciona con teclado.
 
-**Commit:** `feat(contact): integrar formulario Web3Forms y descarga de CV`
+**Mensaje de commit sugerido:** `feat(contact): integrar formulario Web3Forms y descarga de CV`
 
 ---
 
@@ -411,11 +413,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] QA responsive y cross-browser (Chrome, Firefox, Safari/Edge).
 - [ ] Revisión de links rotos y 404.
 - [ ] Checklist de reemplazo de placeholders.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** se cumplen los umbrales de Lighthouse y no quedan placeholders sin marcar.
 
-**Commit:** `chore(qa): optimizar SEO, accesibilidad y rendimiento`
+**Mensaje de commit sugerido:** `chore(qa): optimizar SEO, accesibilidad y rendimiento`
 
 ---
 
@@ -431,11 +433,11 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [ ] Confirmar que `dev-pablosc.github.io` redirige correctamente.
 - [ ] Actualizar `README.md` con el runbook de deploy.
 - [ ] Probar formulario, CV y OG en producción.
-- [ ] Commit en `dev`.
+- [ ] Mensaje de commit sugerido entregado.
 
 **Criterio de aceptación:** la URL de Vercel funciona, Pages redirige y el formulario envía en producción.
 
-**Commit:** `chore(deploy): publicar en Vercel y configurar redirect de Pages`
+**Mensaje de commit sugerido:** `chore(deploy): publicar en Vercel y configurar redirect de Pages`
 
 ---
 
@@ -464,7 +466,7 @@ Una etapa se considera terminada cuando:
 - [ ] Cumple todos los ítems de su checklist.
 - [ ] Pasa los controles de calidad de la sección 6.4.
 - [ ] El usuario dio aprobación explícita.
-- [ ] Se creó el commit correspondiente en `dev`.
+- [ ] Se entregó el mensaje de commit correspondiente; el commit lo registra el usuario.
 - [ ] No quedaron archivos temporales ni `console.log` de debug.
 
 El proyecto se considera terminado cuando:
@@ -479,9 +481,9 @@ El proyecto se considera terminado cuando:
 
 ## 10. Bitácora de aprobaciones
 
-| Etapa | Fecha | Estado | Commit | Notas |
+| Etapa | Fecha | Estado | Mensaje de commit | Notas |
 |---|---|---|---|---|
-| 0 — Plan | 2026-11-30 | Aprobado | `docs: agregar plan de trabajo por etapas` | Plan aprobado por el usuario |
+| 0 — Plan | 2026-11-30 | Aprobado | `docs: agregar plan de trabajo por etapas` | Registrado antes del cambio a commits manuales |
 | 1 — Fundaciones | — | Pendiente | — | — |
 | 2 — Diseño | — | Pendiente | — | Requiere paleta + skills |
 | 3 — Layout | — | Pendiente | — | — |
@@ -525,6 +527,6 @@ npx tsc --noEmit
 
 ## 13. Próximo paso
 
-1. Revisar y aprobar este plan.
-2. Pasar a modo **Build** para crear `PLAN.md` en la raíz del repositorio y commitear la Etapa 0 en `dev`.
+1. Aprobar cada etapa para recibir su mensaje de commit.
+2. Registrar el commit manualmente en `dev` con `git add` + `git commit`.
 3. Enviar la paleta de colores y las skills de diseño antes de la Etapa 2.
