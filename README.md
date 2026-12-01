@@ -69,8 +69,8 @@ Los datos de ejemplo están marcados con `TODO:` y deben reemplazarse antes de l
 
 - Se trabaja **solo en la rama `dev`**.
 - Cada etapa del plan requiere **aprobación explícita** antes de avanzar.
-- Al aprobar cada etapa, el agente entrega un **mensaje de commit** con Conventional Commits en español.
-- El agente **no ejecuta `git add`, `git commit` ni `git push`**; el usuario registra y publica manualmente.
+- Cada etapa aprobada genera **un commit** en `dev` con Conventional Commits en español; el agente lo crea.
+- El **push lo hace el usuario manualmente**. El agente nunca pushea.
 - `main` se actualiza únicamente por merge manual del usuario.
 
 ## Deploy
