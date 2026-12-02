@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { useScroll } from "motion/react";
 
 import { Container, LinkButton, Marquee } from "@/components/ui";
 import { projects } from "@/content/projects";
@@ -9,9 +10,8 @@ import { site } from "@/content/site";
 import { stack } from "@/content/stack";
 import { teaching } from "@/content/teaching";
 
+import { HeroSignal } from "./HeroSignal";
 import styles from "./Hero.module.css";
-
-const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const facts = [
   { label: "Proyectos", value: projects.length },
@@ -21,19 +21,53 @@ const facts = [
 ];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
 
-  const enter = (delay: number, y = 18) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay, ease },
-        };
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = query.matches;
+
+    const apply = (progress: number) => {
+      const value = Math.min(1, Math.max(0, progress));
+
+      hero.style.setProperty("--drift", reduced ? "0" : String(value * 10));
+      hero.style.setProperty("--title-y", reduced ? "0px" : `${-64 * value}px`);
+      hero.style.setProperty(
+        "--title-opacity",
+        String(1 - (reduced ? 0 : 0.65) * Math.min(1, value / 0.8)),
+      );
+      hero.style.setProperty(
+        "--grid-opacity",
+        String(0.7 * (1 - (reduced ? 0 : 1) * Math.min(1, value / 0.6))),
+      );
+    };
+
+    apply(scrollYProgress.get());
+    const unsubscribe = scrollYProgress.on("change", apply);
+
+    const onPreferenceChange = (event: MediaQueryListEvent) => {
+      reduced = event.matches;
+      apply(scrollYProgress.get());
+    };
+
+    query.addEventListener("change", onPreferenceChange);
+
+    return () => {
+      unsubscribe();
+      query.removeEventListener("change", onPreferenceChange);
+    };
+  }, [scrollYProgress]);
 
   return (
-    <section className={styles.hero} id="inicio">
+    <section className={styles.hero} id="inicio" ref={heroRef}>
       <Container>
         <div className={styles.grid}>
           <div className={styles.lines} aria-hidden="true">
@@ -42,28 +76,30 @@ export function Hero() {
             ))}
           </div>
 
-          <motion.h1 className={styles.name} {...enter(0, 20)}>
-            <span className={styles.line}>Pablo Sánchez</span>
-            <span className={styles.line}>
-              <span className={styles.register}>
-                <span aria-hidden="true" className={`${styles.layer} ${styles.ghostRed}`}>
-                  Calvimontes
+          <div className={styles.titleWrap}>
+            <h1 className={`${styles.name} ${styles.enter} ${styles.enterName}`}>
+              <span className={styles.line}>Pablo Sánchez</span>
+              <span className={styles.line}>
+                <span className={styles.register}>
+                  <span aria-hidden="true" className={`${styles.layer} ${styles.ghostRed}`}>
+                    Calvimontes
+                  </span>
+                  <span aria-hidden="true" className={`${styles.layer} ${styles.ghostBlue}`}>
+                    Calvimontes
+                  </span>
+                  <span className={`${styles.layer} ${styles.layerBase}`}>Calvimontes</span>
                 </span>
-                <span aria-hidden="true" className={`${styles.layer} ${styles.ghostBlue}`}>
-                  Calvimontes
-                </span>
-                <span className={`${styles.layer} ${styles.layerBase}`}>Calvimontes</span>
               </span>
-            </span>
-          </motion.h1>
+            </h1>
+          </div>
 
-          <motion.aside className={styles.aside} {...enter(0.12)}>
+          <aside className={`${styles.aside} ${styles.enter} ${styles.enterAside}`}>
             <figure className={styles.portrait}>
-              {/* TODO: reemplazar por la foto real antes de la Etapa 10. */}
-              <div className={styles.portraitFrame} aria-hidden="true">
-                <span className={styles.portraitMonogram}>PSC</span>
-              </div>
-              <figcaption className={styles.portraitCaption}>Retrato por definir</figcaption>
+              {/* TODO: cuando exista la foto real, decidir si reemplaza este panel o lo acompaña. */}
+              <HeroSignal />
+              <figcaption className={styles.portraitCaption}>
+                Registro de señal · responde al scroll
+              </figcaption>
             </figure>
 
             <div className={styles.intro}>
@@ -74,27 +110,30 @@ export function Hero() {
                 {site.availability}
               </p>
             </div>
-          </motion.aside>
+          </aside>
 
-          <motion.dl className={styles.data} {...enter(0.24)}>
+          <dl className={`${styles.data} ${styles.enter} ${styles.enterData}`}>
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
 
-          <motion.div className={styles.actions} {...enter(0.3)}>
+          <div className={`${styles.actions} ${styles.enter} ${styles.enterActions}`}>
             <LinkButton href="/#proyectos" variant="primary" size="lg">
               Ver proyectos
             </LinkButton>
             <LinkButton href="/#contacto" variant="secondary" size="lg">
               Contacto
             </LinkButton>
-          </motion.div>
+          </div>
 
-          <motion.p className={styles.scroll} aria-hidden="true" {...enter(0.36)}>
+          <p
+            className={`${styles.scroll} ${styles.enter} ${styles.enterScroll}`}
+            aria-hidden="true"
+          >
             <span>Scroll</span>
             <svg
               className={styles.scrollArrow}
@@ -110,7 +149,7 @@ export function Hero() {
                 strokeLinecap="square"
               />
             </svg>
-          </motion.p>
+          </p>
         </div>
       </Container>
 

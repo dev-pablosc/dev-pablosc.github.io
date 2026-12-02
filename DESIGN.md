@@ -8,7 +8,7 @@
 
 **STORY:** El visitante entiende en la primera pantalla que Pablo construye, enseña y audita. Después recorre proyectos, materias y formación en seguridad, y termina con un camino claro a contacto o CV.
 
-**FIRST VIEWPORT:** Nombre a gran escala en la columna izquierda, rol y propuesta en la columna derecha, una marca de registro roja/azul sobre el titular, una fila de datos técnicos y dos acciones: ver proyectos y contacto.
+**FIRST VIEWPORT:** Nombre a gran escala en la columna izquierda, rol y propuesta en la columna derecha, una marca de registro roja/azul sobre el titular, un panel de señal que reacciona al scroll, una fila de datos técnicos y dos acciones: ver proyectos y contacto.
 
 **FORM:** Dirección fijada por el usuario: "brutalista / tipográfico", con paleta "rojo principal + azul técnico". No se ejecuta roll de dirección.
 
@@ -25,7 +25,7 @@
 5. El mono se reserva para código, datos y medidas; nunca como disfraz de "técnico".
 6. Nada de kickers ni etiquetas sobre los títulos. El título habla solo.
 7. Sin numeración de secciones salvo que la secuencia sea información real.
-8. Movimiento con motivo: una entrada orquestada y respuestas a acciones. Nada de reveals en cada bloque.
+8. Movimiento con motivo: una entrada orquestada, una lectura ligada al scroll en el hero y respuestas a acciones. Nada de reveals en cada bloque.
 
 ## Tokens
 
@@ -88,9 +88,11 @@ Base de 4 px. Escala: `0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8` rem.
 ### Movimiento
 
 - Un momento de entrada: el desfase rojo/azul del titular se registra en 700–900 ms.
+- Un único gesto ligado al scroll, solo en el hero: el panel de señal avanza su lectura y la separación de registros del titular crece. Sin scroll-jacking.
 - Hover y press: 120–220 ms, ease-out exponencial.
 - Marquee: 24–32 s, se pausa con hover/focus y se detiene con `prefers-reduced-motion`.
-- Sin parallax, sin scroll-jacking, sin reveals repetidos.
+- Sin parallax de secciones, sin reveals repetidos. La deriva del titular del hero no supera 64 px.
+- Con `prefers-reduced-motion`, la entrada se resuelve al instante y el panel se actualiza solo con el scroll, sin animación continua.
 
 ## Layout
 
@@ -102,6 +104,7 @@ Base de 4 px. Escala: `0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8` rem.
 ## Componentes
 
 - `Container`, `SectionHeading`, `Button`, `LinkButton`, `Tag`, `Divider`, `Field`, `Marquee`, `GridOverlay`, `MotionDemo`.
+- `HeroSignal`: panel de señal en canvas del hero. Traza líneas técnicas, avanza con el scroll y responde al puntero. Es decorativo, no sustituye contenido.
 - Botones: rectangulares, borde de 2 px, sin sombra. Primario rojo con texto papel oscuro; secundario con borde tinta; ghost con subrayado.
 - Campos: borde de 2 px, fondo papel-3, foco azul, error rojo con texto asociado.
 - Etiquetas: borde de 1 px y mono; nunca pills redondeadas.

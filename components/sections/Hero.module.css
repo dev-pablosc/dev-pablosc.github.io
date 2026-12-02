@@ -23,7 +23,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-6);
   pointer-events: none;
-  opacity: 0.7;
+  opacity: var(--grid-opacity, 0.7);
 }
 
 .lines span {
@@ -57,7 +57,51 @@
   border-top: 0;
 }
 
-.name,
+/* Entrada orquestada en CSS: funciona sin JS y respeta reduced-motion. */
+.enter {
+  --enter-y: 18px;
+  animation: enter 560ms var(--ease-out) both;
+}
+
+.enterName {
+  --enter-y: 20px;
+}
+
+.enterAside {
+  animation-delay: 120ms;
+}
+
+.enterData {
+  animation-delay: 240ms;
+}
+
+.enterActions {
+  animation-delay: 300ms;
+}
+
+.enterScroll {
+  animation-delay: 360ms;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 18px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation-delay: 0ms;
+  }
+}
+
+.titleWrap,
 .aside,
 .data,
 .actions {
@@ -66,9 +110,14 @@
 }
 
 /* Titular con desfase de impresión */
-.name {
+.titleWrap {
   grid-column: 1 / 9;
   grid-row: 1;
+  transform: translateY(var(--title-y, 0px));
+  opacity: var(--title-opacity, 1);
+}
+
+.name {
   font-size: clamp(2.2rem, 7.5vw, 5.5rem);
   font-weight: 800;
   line-height: 0.92;
@@ -100,12 +149,14 @@
 .ghostRed {
   color: var(--red);
   mix-blend-mode: screen;
+  translate: calc(var(--drift, 0) * -1px) calc(var(--drift, 0) * 0.45px);
   animation: register-red 750ms 180ms var(--ease-out) both;
 }
 
 .ghostBlue {
   color: var(--blue);
   mix-blend-mode: screen;
+  translate: calc(var(--drift, 0) * 1px) calc(var(--drift, 0) * -0.45px);
   animation: register-blue 750ms 180ms var(--ease-out) both;
 }
 
@@ -138,7 +189,7 @@
   color: var(--ink);
 }
 
-/* Columna derecha: retrato y presentación */
+/* Columna derecha: señal y presentación */
 .aside {
   grid-column: 9 / 13;
   grid-row: 1 / 4;
@@ -153,48 +204,6 @@
   margin: 0;
   display: grid;
   gap: var(--space-2);
-}
-
-.portraitFrame {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border: var(--border);
-  background:
-    linear-gradient(var(--line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px), var(--paper-2);
-  background-size: 2.5rem 2.5rem;
-}
-
-.portraitFrame::before,
-.portraitFrame::after {
-  position: absolute;
-  color: var(--red);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1;
-}
-
-.portraitFrame::before {
-  content: "+";
-  top: 0.4rem;
-  left: 0.5rem;
-}
-
-.portraitFrame::after {
-  content: "+";
-  right: 0.5rem;
-  bottom: 0.4rem;
-}
-
-.portraitMonogram {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 9vw, 5.5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
 }
 
 .portraitCaption {
@@ -310,6 +319,18 @@
 .scrollArrow {
   flex: none;
   color: var(--red);
+  animation: scroll-nudge 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -319,7 +340,7 @@
     gap: var(--space-8);
   }
 
-  .name,
+  .titleWrap,
   .aside,
   .data,
   .actions {
@@ -371,15 +392,12 @@
     order: -1;
   }
 
-  .portrait {
-    max-width: 14rem;
-  }
-
-  .portraitFrame {
-    aspect-ratio: 1 / 1;
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .actions > a {
-    flex: 1 1 10rem;
+    width: 100%;
   }
 }

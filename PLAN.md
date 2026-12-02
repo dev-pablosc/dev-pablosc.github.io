@@ -297,7 +297,8 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 - [x] Badge de disponibilidad/estado.
 - [x] CTAs: "Ver proyectos" y "Contacto".
 - [x] Marquee con stack o palabras clave.
-- [x] Retrato placeholder (monograma/ASCII/duotono) preparado para foto real.
+- [x] Espacio del retrato ocupado por un panel de señal; la foto real se integra antes de la Etapa 10.
+- [x] Panel de señal en canvas que reacciona al scroll y al puntero.
 - [x] Indicador de scroll y animación de entrada escalonada.
 - [x] Metadata y OG básicos.
 - [x] Commit en `dev`.
@@ -488,7 +489,7 @@ El proyecto se considera terminado cuando:
 | 1 — Fundaciones | 2026-12-01 | Aprobado | `chore: inicializar Next.js con TypeScript y estructura base` | Push manual pendiente |
 | 2 — Diseño | 2026-12-01 | Aprobado | `feat(design): crear sistema de diseño brutalista en tema oscuro` | Tema oscuro por defecto; push manual pendiente |
 | 3 — Layout | 2026-12-01 | Listo | `feat(layout): navegación y shell global` | Commit automático; push manual pendiente |
-| 4 — Hero | 2026-12-01 | Listo | `feat(hero): construir portada tipográfica` | Commit automático; push manual pendiente |
+| 4 — Hero | 2026-12-01 | Listo | `feat(hero): construir portada tipográfica` | Panel de señal, scroll del hero e hidratación corregida; push manual pendiente |
 | 5 — Sobre mí + Stack | — | Pendiente | — | — |
 | 6 — Proyectos | — | Pendiente | — | — |
 | 7 — Docencia | — | Pendiente | — | — |
