@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { projects } from "@/content/projects";
 import { security } from "@/content/security";
 import { site } from "@/content/site";
@@ -50,6 +52,10 @@ export default function Home() {
       <p className={styles.footer}>
         Contenido editable en <code>content/</code>. Plan de trabajo en <code>PLAN.md</code>.
       </p>
+
+      <Link className={styles.systemLink} href="/design-system">
+        Ver sistema de diseño →
+      </Link>
     </main>
   );
 }

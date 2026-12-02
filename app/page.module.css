@@ -6,7 +6,7 @@
 
 .stage {
   display: inline-block;
-  border: var(--border) solid var(--ink);
+  border: var(--border);
   padding: 0.45rem 0.7rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -43,12 +43,12 @@
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: var(--space-3);
   margin-top: var(--space-12);
-  border-top: var(--border) solid var(--ink);
+  border-top: var(--border);
   padding-top: var(--space-4);
 }
 
 .metrics div {
-  border: var(--border) solid var(--ink);
+  border: var(--border);
   padding: var(--space-4);
   background: var(--paper);
 }
@@ -96,6 +96,20 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--muted);
+}
+
+.systemLink {
+  display: inline-block;
+  margin-top: var(--space-4);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.systemLink:hover {
+  color: var(--red);
+  border-color: var(--red);
 }
 
 @media (max-width: 480px) {

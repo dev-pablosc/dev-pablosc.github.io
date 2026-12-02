@@ -95,28 +95,30 @@ docs/           # documentación de mantenimiento (opcional)
 - **Grilla visible y honesta.** Líneas de 1–2 px, bordes duros, bloques que se tocan, sin sombras difusas.
 - **Alto contraste.** Texto y fondos con contraste AA mínimo; el acento se usa con intención, no decorativamente.
 - **Asimetría controlada.** Composición editorial, no todo centrado; ritmo visual entre secciones.
-- **Textura sutil.** Ruido, halftone o tramas CSS; nada de imágenes de stock genéricas.
-- **Movimiento medido.** Reveals, marquesinas y hovers; sin parallax gratuito ni animaciones que distraigan.
+- **Tramas, no imágenes.** Grilla, líneas de registro y superficies planas; nada de imágenes de stock genéricas.
+- **Movimiento medido.** Una entrada orquestada y respuestas a acciones; sin parallax, scroll-jacking ni reveals repetidos.
 - **Mobile first real.** Probado de 320 px a 1440 px; sin scroll horizontal.
 - **Accesibilidad desde el inicio.** Foco visible, navegación por teclado, `prefers-reduced-motion`, HTML semántico.
 - **Cero placeholders olvidados.** Todo dato de ejemplo vive en `content/` y está marcado para reemplazo.
 
 ### Paleta aprobada
 
-Dirección elegida: **rojo principal + azul técnico**, sobre papel cálido y tinta casi negra. Aprobada el 2026-12-01.
+Dirección elegida: **rojo principal + azul técnico**, sobre papel oscuro y tinta cálida, con **tema oscuro por defecto**. Aprobada el 2026-12-01.
 
 | Token | Hex | Uso | Contraste |
 |---|---|---|---|
-| `--ink` | `#1C1C1C` | Texto y fondos oscuros | 13.72:1 sobre paper |
-| `--paper` | `#EDE6D8` | Fondo principal | — |
-| `--paper-2` | `#E4DBC9` | Secciones alternas y bloques | — |
-| `--red` | `#C1121F` | Links, CTA y texto de acento | 5.01:1 ✅ |
-| `--red-bright` | `#E63946` | Bloques grandes y hover fills | 3.36:1 ⚠️ solo titular grande |
-| `--blue` | `#1D4ED8` | Metadata técnica, stack y seguridad | 5.40:1 ✅ |
-| `--muted` | `#5F5A51` | Texto secundario | 5.51:1 ✅ |
-| `--line` | `#1C1C1C` | Bordes y grilla | — |
+| `--ink` | `#F1EADF` | Texto, bordes y superficies claras | 15.79:1 sobre paper |
+| `--paper` | `#121110` | Fondo principal | — |
+| `--paper-2` | `#1A1815` | Secciones alternas y bloques | — |
+| `--paper-3` | `#221F1B` | Superficies elevadas y campos | — |
+| `--red` | `#FF5A5F` | Links, CTA, errores y texto de acento | 6.18:1 ✅ |
+| `--red-bright` | `#FF7A7A` | Marcas y acentos de alta visibilidad | 7.47:1 ✅ |
+| `--blue` | `#7AA2FF` | Metadata técnica, stack y seguridad | 7.58:1 ✅ |
+| `--blue-bright` | `#A8C7FF` | Acento azul de máxima legibilidad | 11.03:1 ✅ |
+| `--muted` | `#A79F92` | Texto secundario | 7.20:1 ✅ |
+| `--line-soft` | `rgba(241,234,223,.16)` | Grilla y separadores suaves | — |
 
-> El rojo es el acento principal; el azul se usa con disciplina para información técnica. Para evitar el cliché "crema + negro + rojo", la identidad se apoya en tipografía propia y un recurso de desfase de impresión usado una sola vez, no en decoración repetida.
+> El tema oscuro es el único tema y el valor por defecto. En esta inversión, `--ink` es la tinta clara y `--paper` el papel oscuro: los nombres conservan la metáfora editorial. El rojo es el acento principal; el azul se usa con disciplina para información técnica. La identidad se apoya en tipografía propia y un desfase de impresión usado una sola vez, no en decoración repetida.
 
 ---
 
@@ -253,20 +255,21 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 
 **Gate de entrada:** paleta aprobada por el usuario + skills de diseño disponibles (o decisión explícita de avanzar sin ellas).
 
-- [ ] Moodboard corto: 3–5 referencias y 2 anti-referencias.
-- [ ] Paleta definitiva con roles (`ink`, `paper`, `accent`, `alert`, `muted`, `line`).
-- [ ] Tipografías definitivas (display, body, mono) y escala tipográfica fluida.
-- [ ] Tokens: espaciado, grilla, bordes, sombras duras, radios, duraciones y easings.
-- [ ] Reset y estilos globales + textura/fondo.
-- [ ] Componentes base: `Button`, `LinkButton`, `Tag`, `SectionHeading`, `Container`, `Divider`, `Marquee`, `Field`.
-- [ ] Página interna `/design-system` con todos los tokens y estados (noindex).
-- [ ] Primitivas de animación con Motion y fallback `prefers-reduced-motion`.
-- [ ] Revisión de contraste AA y foco visible.
-- [ ] Commit en `dev`.
+- [x] Documento de producto (`PRODUCT.md`) y contrato de dirección visual (`DESIGN.md`).
+- [x] Paleta definitiva con roles (`ink`, `paper`, `red`, `blue`, `muted`, `line-soft`).
+- [x] Tema oscuro por defecto con contrastes AA y `color-scheme: dark`.
+- [x] Tipografías definitivas (Bricolage Grotesque, Public Sans, JetBrains Mono) y escala fluida.
+- [x] Tokens: espaciado, grilla, bordes, radios 0, duraciones y easings.
+- [x] Reset y estilos globales con foco visible y `prefers-reduced-motion`.
+- [x] Componentes base: `Button`, `LinkButton`, `Tag`, `SectionHeading`, `Container`, `Divider`, `Marquee`, `Field`, `GridOverlay` y `MotionDemo`.
+- [x] Página interna `/design-system` con tokens, estados y reglas (noindex).
+- [x] Primitiva de movimiento con Motion y fallback `prefers-reduced-motion`.
+- [x] Revisión de contraste AA y foco visible.
+- [x] Commit en `dev`.
 
-**Criterio de aceptación:** la página `/design-system` se ve coherente, no parece una plantilla y todos los componentes tienen estados hover/focus/disabled documentados.
+**Criterio de aceptación:** la página `/design-system` se ve coherente en tema oscuro, no parece una plantilla y todos los componentes tienen estados hover/focus/disabled documentados.
 
-**Commit:** `feat(design): crear sistema de diseño brutalista`
+**Commit:** `feat(design): crear sistema de diseño brutalista en tema oscuro`
 
 ---
 
@@ -487,7 +490,7 @@ El proyecto se considera terminado cuando:
 |---|---|---|---|---|
 | 0 — Plan | 2026-11-30 | Aprobado | `docs: agregar plan de trabajo por etapas` | Plan aprobado por el usuario |
 | 1 — Fundaciones | 2026-12-01 | Aprobado | `chore: inicializar Next.js con TypeScript y estructura base` | Push manual pendiente |
-| 2 — Diseño | — | Pendiente | — | Paleta y skills resueltas |
+| 2 — Diseño | 2026-12-01 | Aprobado | `feat(design): crear sistema de diseño brutalista en tema oscuro` | Tema oscuro por defecto; push manual pendiente |
 | 3 — Layout | — | Pendiente | — | — |
 | 4 — Hero | — | Pendiente | — | — |
 | 5 — Sobre mí + Stack | — | Pendiente | — | — |
@@ -531,4 +534,4 @@ npx tsc --noEmit
 
 1. Aprobar cada etapa; el agente crea el commit en `dev`.
 2. Hacer el push manualmente cuando corresponda.
-3. Arrancar la Etapa 2 con la paleta aprobada y las skills de diseño instaladas.
+3. Arrancar la Etapa 3 — Shell global y navegación.

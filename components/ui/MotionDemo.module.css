@@ -1,0 +1,57 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+  overflow: hidden;
+  border: var(--border);
+  background:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px), var(--paper-2);
+  background-size: 3rem 3rem;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+.red {
+  color: var(--red);
+  mix-blend-mode: screen;
+}
+
+.blue {
+  color: var(--blue);
+  mix-blend-mode: screen;
+}
+
+.ink {
+  color: var(--ink);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.note {
+  flex: 1;
+  min-width: 14rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
