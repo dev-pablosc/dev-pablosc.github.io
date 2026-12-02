@@ -2,6 +2,7 @@ import { Bricolage_Grotesque, JetBrains_Mono, Public_Sans } from "next/font/goog
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
+import { SiteFooter, SiteHeader, SkipLink } from "@/components/layout";
 import { site } from "@/content/site";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
@@ -64,7 +65,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="dark"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SkipLink />
+        <SiteHeader />
+        <main id="contenido" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

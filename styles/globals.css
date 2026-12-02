@@ -8,10 +8,13 @@ html {
   -webkit-text-size-adjust: 100%;
   color-scheme: dark;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
   scrollbar-color: var(--ink) var(--paper);
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100dvh;
   background: var(--paper);
@@ -21,6 +24,10 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
 }
 
 h1,

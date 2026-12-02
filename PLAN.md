@@ -1,6 +1,6 @@
 # PLAN.md — Portafolio personal de Pablo Sánchez Calvimontes
 
-> **Estado:** aprobado — Etapa 0 completada
+> **Estado:** Etapa 3 — Shell global y navegación completada
 > **Repositorio:** `dev-pablosc/dev-pablosc.github.io`
 > **Rama de trabajo:** `dev` (nunca se commitea directo en `main`)
 > **Hosting:** Vercel (principal) + redirect en GitHub Pages
@@ -15,7 +15,7 @@ Sitio personal y portafolio profesional para presentar el perfil de **Pablo Sán
 
 La prioridad declarada es la **calidad estética**: el sitio debe verse intencional, con personalidad y a la altura de un portafolio profesional, no como una plantilla genérica. La dirección elegida es **brutalista / tipográfica**: tipografía de gran escala, grilla visible, bordes duros, alto contraste, composición asimétrica y movimiento medido.
 
-El trabajo se organiza en **etapas con aprobación obligatoria**. Ninguna etapa avanza sin un "aprobado" explícito. Cada etapa aprobada genera **un commit en `dev`** creado por el agente; el **push lo hace el usuario manualmente**.
+El trabajo se organiza en **etapas con visto bueno para avanzar**. Ninguna etapa siguiente arranca sin un "aprobado" explícito. Cada etapa terminada genera **un commit automático y breve en `dev`** creado por el agente; el **push lo hace el usuario manualmente**.
 
 ---
 
@@ -133,7 +133,7 @@ Dirección elegida: **rojo principal + azul técnico**, sobre papel oscuro y tin
 - El agente tampoco crea ramas, tags ni reescribe historial.
 - No se usan `--force` ni rebases destructivos sin pedido explícito.
 
-### 6.2 Aprobación por etapa
+### 6.2 Cierre de etapa y aprobación
 
 Al terminar una etapa se entrega:
 
@@ -141,21 +141,17 @@ Al terminar una etapa se entrega:
 2. Checklist de la etapa con ítems tildados.
 3. Cómo probarlo (`npm run dev`, rutas, viewports).
 4. Riesgos, deudas o decisiones pendientes.
-5. Commit propuesto (mensaje y alcance).
 
-El trabajo **se detiene** hasta recibir una de estas respuestas:
+**Commits automáticos (acuerdo del 2026-12-01):** el agente crea el commit de la etapa en cuanto termina, con un **mensaje breve**, sin esperar aprobación previa. El usuario revisa después y puede pedir `cambios: ...`; los ajustes se registran en un commit de corrección.
 
-- `aprobado` → se crea el commit en `dev` y se pasa a la etapa siguiente. El push queda a cargo del usuario.
-- `cambios: ...` → se itera dentro de la misma etapa, sin commit ni avance.
+Para **avanzar a la siguiente etapa** hace falta el visto bueno del usuario (`aprobado`, `continúa`, etc.). Sin respuesta no se avanza. La aprobación es explícita, no implícita.
 
-Sin respuesta no se avanza. La aprobación es explícita, no implícita.
+El push siempre lo hace el usuario; el agente nunca pushea.
 
 ### 6.3 Commits
 
-- **Un commit por etapa aprobada**, en `dev`, creado por el agente.
-- Formato: **Conventional Commits en español**.
-- El cuerpo del commit resume el checklist de la etapa.
-- El commit se crea **después de la aprobación**, no antes.
+- **Un commit por etapa terminada**, en `dev`, creado por el agente **automáticamente**.
+- Formato: **Conventional Commits en español**, con **mensaje breve** (solo asunto; el detalle queda en `PLAN.md`).
 - El agente **no ejecuta `git push`** en ningún caso.
 - Ejemplos:
 
@@ -277,18 +273,18 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 
 **Objetivo:** armar el esqueleto de todas las páginas.
 
-- [ ] `layout.tsx` con metadata base, fuentes y fondo global.
-- [ ] `Nav` brutalista: logo/monograma, links, estado activo, versión mobile accesible.
-- [ ] `Footer` con links, año dinámico y crédito.
-- [ ] `SkipLink` y landmarks (`header`, `main`, `footer`, `nav`).
-- [ ] Página `not-found` con estética del sitio.
-- [ ] Comportamiento de scroll y anclas entre secciones.
-- [ ] Prueba responsive 320 / 768 / 1024 / 1440.
-- [ ] Commit en `dev`.
+- [x] `layout.tsx` con metadata base, fuentes y fondo global.
+- [x] `Nav` brutalista: logo/monograma, links, estado activo, versión mobile accesible.
+- [x] `Footer` con links, año dinámico y crédito.
+- [x] `SkipLink` y landmarks (`header`, `main`, `footer`, `nav`).
+- [x] Página `not-found` con estética del sitio.
+- [x] Comportamiento de scroll y anclas entre secciones.
+- [x] Prueba responsive 320 / 768 / 1024 / 1440.
+- [x] Commit en `dev`.
 
 **Criterio de aceptación:** se puede navegar todo el sitio con teclado y el menú mobile funciona sin trampas de foco.
 
-**Commit:** `feat(layout): implementar navegación y shell global`
+**Commit:** `feat(layout): navegación y shell global`
 
 ---
 
@@ -470,8 +466,8 @@ Una etapa se considera terminada cuando:
 
 - [ ] Cumple todos los ítems de su checklist.
 - [ ] Pasa los controles de calidad de la sección 6.4.
-- [ ] El usuario dio aprobación explícita.
-- [ ] Se creó el commit correspondiente en `dev`.
+- [ ] Se entregó el resumen de la etapa al usuario.
+- [ ] Se creó automáticamente el commit correspondiente en `dev`.
 - [ ] No quedaron archivos temporales ni `console.log` de debug.
 
 El proyecto se considera terminado cuando:
@@ -491,7 +487,7 @@ El proyecto se considera terminado cuando:
 | 0 — Plan | 2026-11-30 | Aprobado | `docs: agregar plan de trabajo por etapas` | Plan aprobado por el usuario |
 | 1 — Fundaciones | 2026-12-01 | Aprobado | `chore: inicializar Next.js con TypeScript y estructura base` | Push manual pendiente |
 | 2 — Diseño | 2026-12-01 | Aprobado | `feat(design): crear sistema de diseño brutalista en tema oscuro` | Tema oscuro por defecto; push manual pendiente |
-| 3 — Layout | — | Pendiente | — | — |
+| 3 — Layout | 2026-12-01 | Listo | `feat(layout): navegación y shell global` | Commit automático; push manual pendiente |
 | 4 — Hero | — | Pendiente | — | — |
 | 5 — Sobre mí + Stack | — | Pendiente | — | — |
 | 6 — Proyectos | — | Pendiente | — | — |
@@ -532,6 +528,6 @@ npx tsc --noEmit
 
 ## 13. Próximo paso
 
-1. Aprobar cada etapa; el agente crea el commit en `dev`.
+1. El agente commitea cada etapa terminada en `dev`, automáticamente y con mensaje breve.
 2. Hacer el push manualmente cuando corresponda.
-3. Arrancar la Etapa 3 — Shell global y navegación.
+3. Continuar con la Etapa 4 — Hero / portada.

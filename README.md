@@ -2,7 +2,7 @@
 
 Portafolio personal de **Pablo Sánchez Calvimontes**: desarrollo web, docencia y ciberseguridad.
 
-> **Estado:** Etapa 2 — Sistema de diseño aprobado.
+> **Estado:** Etapa 3 — Shell global y navegación.
 > El plan completo, las etapas y las reglas de trabajo están en [`PLAN.md`](./PLAN.md).
 
 ## Stack
@@ -79,8 +79,8 @@ Los datos de ejemplo están marcados con `TODO:` y deben reemplazarse antes de l
 ## Flujo de trabajo
 
 - Se trabaja **solo en la rama `dev`**.
-- Cada etapa del plan requiere **aprobación explícita** antes de avanzar.
-- Cada etapa aprobada genera **un commit** en `dev` con Conventional Commits en español; el agente lo crea.
+- Cada etapa genera **un commit automático** en `dev` con un mensaje breve (Conventional Commits en español); el agente lo crea al terminar.
+- El usuario revisa cada etapa y puede pedir correcciones (`cambios: ...`), que se commitean aparte. Para avanzar de etapa hace falta su visto bueno.
 - El **push lo hace el usuario manualmente**. El agente nunca pushea.
 - `main` se actualiza únicamente por merge manual del usuario.
 

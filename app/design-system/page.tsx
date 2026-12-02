@@ -138,7 +138,7 @@ const skills = ["TypeScript", "Next.js", "PostgreSQL", "Node.js", "Seguridad", "
 
 export default function DesignSystemPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <GridOverlay />
         <Container>
@@ -435,6 +435,6 @@ export default function DesignSystemPage() {
           </footer>
         </Container>
       </div>
-    </main>
+    </div>
   );
 }
