@@ -1,9 +1,29 @@
+import { Bricolage_Grotesque, JetBrains_Mono, Public_Sans } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
+import { SiteFooter, SiteHeader, SkipLink } from "@/components/layout";
 import { site } from "@/content/site";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-bricolage",
+});
+
+const body = Public_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-public-sans",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -12,6 +32,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.shortName}`,
   },
   description: site.description,
+  keywords: site.keywords,
   authors: [{ name: site.name }],
   creator: site.name,
   openGraph: {
@@ -34,14 +55,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2efe6",
-  colorScheme: "light",
+  themeColor: "#121110",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html
+      lang="es"
+      data-theme="dark"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+    >
+      <body>
+        <SkipLink />
+        <SiteHeader />
+        <main id="contenido" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

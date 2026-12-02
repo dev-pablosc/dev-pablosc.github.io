@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Archivos estáticos y generados:
     "public/**",
     "coverage/**",
+    // Skills locales del agente:
+    ".agents/**",
   ]),
 ]);
 

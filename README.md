@@ -2,7 +2,7 @@
 
 Portafolio personal de **Pablo Sánchez Calvimontes**: desarrollo web, docencia y ciberseguridad.
 
-> **Estado:** Etapa 1 — Fundaciones técnicas.
+> **Estado:** Etapa 3 — Shell global y navegación.
 > El plan completo, las etapas y las reglas de trabajo están en [`PLAN.md`](./PLAN.md).
 
 ## Stack
@@ -48,9 +48,20 @@ components/           Componentes reutilizables (layout, ui, sections)
 content/              Contenido editable y tipado
 styles/               Tokens y estilos globales
 public/               Assets estáticos (CV, imágenes)
+PRODUCT.md            Verdad del producto: usuarios, alcance y restricciones
+DESIGN.md             Contrato visual: tokens, tipografía, componentes y reglas
 PLAN.md               Plan de trabajo por etapas
 index.html            Página de "sitio en construcción" para GitHub Pages
 ```
+
+## Sistema de diseño
+
+- La identidad vive en [`DESIGN.md`](./DESIGN.md) y en `styles/tokens.css`.
+- El sitio usa **tema oscuro por defecto**: papel `#121110`, tinta `#F1EADF`, rojo `#FF5A5F` y azul `#7AA2FF`.
+- Los componentes base están en `components/ui/`.
+- La ruta interna `/design-system` documenta color, tipografía, espaciado, componentes, movimiento y reglas. Está marcada como `noindex`.
+- Tipografías: Bricolage Grotesque (display), Public Sans (texto) y JetBrains Mono (datos), autoalojadas con `next/font`.
+- El recurso memorable es el desfase de impresión rojo/azul; se usa una sola vez, no como decoración repetida.
 
 ## Contenido
 
@@ -68,9 +79,9 @@ Los datos de ejemplo están marcados con `TODO:` y deben reemplazarse antes de l
 ## Flujo de trabajo
 
 - Se trabaja **solo en la rama `dev`**.
-- Cada etapa del plan requiere **aprobación explícita** antes de avanzar.
-- Al aprobar cada etapa, el agente entrega un **mensaje de commit** con Conventional Commits en español.
-- El agente **no ejecuta `git add`, `git commit` ni `git push`**; el usuario registra y publica manualmente.
+- Cada etapa genera **un commit automático** en `dev` con un mensaje breve (Conventional Commits en español); el agente lo crea al terminar.
+- El usuario revisa cada etapa y puede pedir correcciones (`cambios: ...`), que se commitean aparte. Para avanzar de etapa hace falta su visto bueno.
+- El **push lo hace el usuario manualmente**. El agente nunca pushea.
 - `main` se actualiza únicamente por merge manual del usuario.
 
 ## Deploy
