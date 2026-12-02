@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.shortName}`,
   },
   description: site.description,
+  keywords: site.keywords,
   authors: [{ name: site.name }],
   creator: site.name,
   openGraph: {

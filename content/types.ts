@@ -15,6 +15,7 @@ export type SiteConfig = {
   role: string;
   tagline: string;
   description: string;
+  keywords: string[];
   location: string;
   email: string;
   availability: string;

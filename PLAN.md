@@ -1,11 +1,11 @@
 # PLAN.md — Portafolio personal de Pablo Sánchez Calvimontes
 
-> **Estado:** Etapa 3 — Shell global y navegación completada
+> **Estado:** Etapa 4 — Hero / portada lista para revisión
 > **Repositorio:** `dev-pablosc/dev-pablosc.github.io`
 > **Rama de trabajo:** `dev` (nunca se commitea directo en `main`)
 > **Hosting:** Vercel (principal) + redirect en GitHub Pages
 > **Idioma del sitio:** español
-> **Fecha:** 2026-11-30
+> **Fecha:** 2026-12-01
 
 ---
 
@@ -292,15 +292,15 @@ chore(deploy): publicar en Vercel y configurar redirect de Pages
 
 **Objetivo:** causar impacto en los primeros segundos y explicar quién sos.
 
-- [ ] Titular tipográfico de gran escala con nombre y apellido.
-- [ ] Rol y propuesta de valor en una o dos líneas.
-- [ ] Badge de disponibilidad/estado.
-- [ ] CTAs: "Ver proyectos" y "Contacto".
-- [ ] Marquee con stack o palabras clave.
-- [ ] Retrato placeholder (monograma/ASCII/duotono) preparado para foto real.
-- [ ] Indicador de scroll y animación de entrada escalonada.
-- [ ] Metadata y OG básicos.
-- [ ] Commit en `dev`.
+- [x] Titular tipográfico de gran escala con nombre y apellido.
+- [x] Rol y propuesta de valor en una o dos líneas.
+- [x] Badge de disponibilidad/estado.
+- [x] CTAs: "Ver proyectos" y "Contacto".
+- [x] Marquee con stack o palabras clave.
+- [x] Retrato placeholder (monograma/ASCII/duotono) preparado para foto real.
+- [x] Indicador de scroll y animación de entrada escalonada.
+- [x] Metadata y OG básicos.
+- [x] Commit en `dev`.
 
 **Criterio de aceptación:** el hero se ve contundente en mobile y desktop, sin texto que se corte ni animaciones molestas.
 
@@ -488,7 +488,7 @@ El proyecto se considera terminado cuando:
 | 1 — Fundaciones | 2026-12-01 | Aprobado | `chore: inicializar Next.js con TypeScript y estructura base` | Push manual pendiente |
 | 2 — Diseño | 2026-12-01 | Aprobado | `feat(design): crear sistema de diseño brutalista en tema oscuro` | Tema oscuro por defecto; push manual pendiente |
 | 3 — Layout | 2026-12-01 | Listo | `feat(layout): navegación y shell global` | Commit automático; push manual pendiente |
-| 4 — Hero | — | Pendiente | — | — |
+| 4 — Hero | 2026-12-01 | Listo | `feat(hero): construir portada tipográfica` | Commit automático; push manual pendiente |
 | 5 — Sobre mí + Stack | — | Pendiente | — | — |
 | 6 — Proyectos | — | Pendiente | — | — |
 | 7 — Docencia | — | Pendiente | — | — |
@@ -530,4 +530,4 @@ npx tsc --noEmit
 
 1. El agente commitea cada etapa terminada en `dev`, automáticamente y con mensaje breve.
 2. Hacer el push manualmente cuando corresponda.
-3. Continuar con la Etapa 4 — Hero / portada.
+3. Revisar la Etapa 4 y, con visto bueno, continuar con la Etapa 5 — Sobre mí + Stack.

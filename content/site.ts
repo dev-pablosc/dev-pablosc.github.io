@@ -37,6 +37,16 @@ export const site: SiteConfig = {
   tagline: "Construyo productos web y enseño a programar.",
   description:
     "Portafolio de Pablo Sánchez Calvimontes: desarrollo web, docencia en programación, desarrollo web y bases de datos, y diplomado en ciberseguridad.",
+  keywords: [
+    "Desarrollo web",
+    "Docencia",
+    "Bases de datos",
+    "Ciberseguridad",
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "OWASP",
+  ],
   // TODO: confirmar ubicación real.
   location: "Ubicación por definir",
   // TODO: reemplazar por el email real de contacto.
