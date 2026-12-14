@@ -27,6 +27,18 @@ export type SiteConfig = {
   socials: SocialLink[];
 };
 
+export type TimelineEntry = {
+  period: string;
+  title: string;
+  description: string;
+};
+
+export type AboutInfo = {
+  lead: string;
+  bio: string[];
+  timeline: TimelineEntry[];
+};
+
 export type StackCategory = {
   id: string;
   title: string;

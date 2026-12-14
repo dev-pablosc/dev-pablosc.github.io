@@ -4,6 +4,10 @@
   padding-block: var(--space-12);
 }
 
+.stubsTail {
+  padding-top: 0;
+}
+
 .stub {
   display: flex;
   flex-wrap: wrap;
