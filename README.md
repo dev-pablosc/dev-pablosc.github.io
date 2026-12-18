@@ -86,9 +86,8 @@ Los datos de ejemplo están marcados con `TODO:` y deben reemplazarse antes de l
 
 ## Deploy
 
-- **Producción:** Vercel (conectado al repositorio, branch `main`).
-- **Previews:** rama `dev` y pull requests.
-- **GitHub Pages:** se mantiene `index.html` como página de "sitio en construcción" hasta la Etapa 11; luego se reemplaza por un redirect a Vercel.
+- **Producción:** Vercel, desde otro repositorio (este repo no es la fuente del deploy). URL: <https://devpablo.vercel.app/>.
+- **GitHub Pages:** este repo solo redirige. `main` sirve un `index.html` con redirect inmediato (meta refresh + canonical) a la URL de Vercel; GitHub Pages no soporta redirects 301 del servidor.
 
 ## Calidad antes de cerrar una etapa
 

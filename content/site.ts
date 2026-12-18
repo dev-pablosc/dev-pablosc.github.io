@@ -53,8 +53,7 @@ export const site: SiteConfig = {
   email: "contacto@example.com",
   // TODO: ajustar el estado de disponibilidad.
   availability: "Disponible para proyectos y colaboraciones",
-  // TODO: confirmar la URL final de producción en Vercel.
-  url: "https://dev-pablosc.vercel.app",
+  url: "https://devpablo.vercel.app/",
   github: "https://github.com/dev-pablosc",
   // TODO: reemplazar por el perfil real de LinkedIn.
   linkedin: "#",
